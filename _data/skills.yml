@@ -1,15 +1,17 @@
 # Skills
-# Organizational leadership
+
 - skill: Finite Element Analysis (FEA)
   level: Intermediate
-  description: 
+  description: 3+ year of experience. SolidWorks & Ansys. Structural with some combined simulation.
 
-# Communications strategy
 - skill: Computer-Aided Design (CAD)
   level: Advanced
-  description: 
+  description: 10+ years of experience. Autodesk Inventor, SolidWorks, & Creo.
 
-# Digital content development and creation
 - skill: Python
-  level: Advanced
-  description: 
+  level: Intermediate +
+  description: 5+ years of experience.
+
+- skill: MatLab
+  level: Intermediate
+  description: 6-months of experience.
