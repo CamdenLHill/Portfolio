@@ -1,0 +1,52 @@
+<!-- Top navigation bar. A link only appears if its section is turned on in _config.yml -->
+<nav class="site-nav no-print" aria-label="Page sections">
+  <div class="site-nav-inner">
+    <a class="site-nav-name" href="#top">{{ site.resume_name }}</a>
+    <ul class="site-nav-links">
+      <li><a href="#about">About</a></li>
+      {% if site.resume_section_work_experience %}<li><a href="#experience">Experience</a></li>{% endif %}
+      {% if site.resume_section_education %}<li><a href="#education">Education</a></li>{% endif %}
+      {% if site.resume_section_design_projects %}<li><a href="#design">Design</a></li>{% endif %}
+      {% if site.resume_section_software_projects %}<li><a href="#software">Software</a></li>{% endif %}
+      {% if site.resume_section_skills %}<li><a href="#skills">Skills</a></li>{% endif %}
+      {% if site.resume_section_recognition %}<li><a href="#recognition">Recognition</a></li>{% endif %}
+      {% if site.resume_section_associations %}<li><a href="#associations">Associations</a></li>{% endif %}
+      {% if site.resume_section_interests %}<li><a href="#interests">Interests</a></li>{% endif %}
+      {% if site.resume_section_links %}<li><a href="#links">Links</a></li>{% endif %}
+    </ul>
+  </div>
+</nav>
+
+<script>
+  // Underlines the nav link for the section currently being read.
+  document.addEventListener('DOMContentLoaded', function () {
+    var bar = document.querySelector('.site-nav');
+    var list = bar.querySelector('.site-nav-links');
+    var links = Array.prototype.slice.call(list.querySelectorAll('a'));
+    var current;
+
+    function update() {
+      var line = bar.offsetHeight + window.innerHeight * 0.25;
+      var active = links[0];
+      links.forEach(function (link) {
+        var section = document.querySelector(link.getAttribute('href'));
+        if (section && section.getBoundingClientRect().top <= line) active = link;
+      });
+      // A short last section never reaches the line, so catch the page bottom.
+      if (window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 2) {
+        active = links[links.length - 1];
+      }
+      if (active === current) return;
+      if (current) current.removeAttribute('aria-current');
+      current = active;
+      current.setAttribute('aria-current', 'true');
+      // On narrow screens, keep the highlighted link scrolled into view.
+      var a = current.getBoundingClientRect(), l = list.getBoundingClientRect();
+      list.scrollLeft += (a.left + a.width / 2) - (l.left + l.width / 2);
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>

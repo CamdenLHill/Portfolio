@@ -1,0 +1,211 @@
+// Navigation bar, visual refresh and responsive layout
+// Loaded after _resume.scss, so these rules take priority.
+// ---------------------------------------/
+
+$nav-height: 52px;
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body { margin: 0; overflow-wrap: break-word; }
+
+img { max-width: 100%; height: auto; }
+
+// Keeps headings from hiding under the sticky bar after a nav click
+.page-header,
+.content-section { scroll-margin-top: $nav-height + 16px; }
+
+// Top bar
+
+.site-nav {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: $white;
+  border-bottom: 2px solid #c7c7c7;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .05);
+}
+
+.site-nav-inner {
+  @include sans;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 980px;
+  min-height: $nav-height;
+  margin: 0 auto;
+  padding: 0 24px;
+
+  a { color: $black; text-decoration: none; }
+}
+
+.site-nav-name {
+  font-weight: 800;
+  letter-spacing: -.03rem;
+  white-space: nowrap;
+  margin-right: 1.5rem;
+}
+
+.site-nav-links {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+
+  a {
+    display: block;
+    padding: 0 .65rem;
+    line-height: $nav-height - 6px;
+    font-size: .875rem;
+    white-space: nowrap;
+    border-top: 3px solid transparent;
+    border-bottom: 3px solid transparent;
+
+    &:hover { border-bottom-color: #c7c7c7; }
+    &[aria-current] { border-bottom-color: $black; font-weight: 700; }
+  }
+}
+
+// Narrow screens: links move to their own swipeable row
+@media (max-width: 759px) {
+  .site-nav-inner { display: block; padding: 0; }
+  .site-nav-name { display: none; }
+  .site-nav-links {
+    padding: 0 12px;
+
+    li { flex: 1 0 auto; text-align: center; }
+    a { padding: 0 .6rem; }
+  }
+}
+
+// Typical phones: tighten so every link fits without swiping
+@media (max-width: 479px) {
+  .site-nav-links {
+    padding: 0 4px;
+    a { padding: 0 .3rem; font-size: .8125rem; }
+  }
+}
+
+// Header
+
+.page-header {
+  .avatar {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .12);
+  }
+
+  .header-name { font-size: 3rem; font-size: clamp(2.25rem, 9vw, 3rem); }
+
+  .title-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+
+    @include media_larger_than_mobile { justify-content: space-between; }
+
+    // the old float clearfix would otherwise count as flex items
+    &:before,
+    &:after { display: none; }
+
+    .header-title { float: none; }
+  }
+}
+
+.icon-links {
+  float: none;
+  top: 0;
+
+  .icon-link { padding: 6px; } // larger tap target
+
+  @media (max-width: 599px) { width: 100%; }
+}
+
+.contact-button {
+  border-radius: 999px;
+
+  &.not-looking { max-width: 100%; }
+}
+
+// Content
+
+.content-section {
+  .resume-item-title { line-height: 1.2; }
+  .resume-item-details { line-height: 1.35; color: #666; }
+
+  .project_images,
+  .project_images_75 {
+    display: block;
+    border-radius: 8px;
+  }
+
+  .project_images_75 {
+    width: 100%;
+    @include media_larger_than_mobile { width: 75%; }
+  }
+}
+
+// Software projects and skills become cards
+.section-software,
+.section-skills {
+  .resume-item {
+    margin: 0;
+    padding: 1.1rem 1.2rem;
+    border: 1px solid #ddd;
+    border-top: 4px solid #c7c7c7;
+    border-radius: 6px;
+  }
+}
+
+@media screen {
+  .section-software,
+  .section-skills {
+    display: grid;
+    grid-gap: 1rem;
+    grid-template-columns: minmax(0, 1fr);
+
+    .section-header { grid-column: 1 / -1; margin-bottom: .5rem; }
+  }
+
+  .section-software .resume-item-title { font-size: 1.15rem; }
+  .section-software .resume-item-copy { font-size: .9375rem; }
+  .section-skills .resume-item-details { color: $black; margin: 0; }
+  .section-skills .resume-item-copy:empty { display: none; }
+}
+
+@media screen and (min-width: 600px) {
+  .section-software { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .section-skills { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+// Phones
+@media (max-width: 599px) {
+  .wrapper { padding: 0 18px; }
+  .section-header h2 { font-size: 1.5rem; }
+  .content-section .resume-item-title { font-size: 1.3rem; }
+}
+
+@media print {
+  .section-software .resume-item,
+  .section-skills .resume-item {
+    border: 0;
+    padding: 0;
+    margin-bottom: 1rem;
+  }
+}

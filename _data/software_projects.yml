@@ -23,7 +23,7 @@
 
 - project: 1D Piecewise Thermal FEA
   url: "https://github.com/CamdenLHill/Portfolio/tree/757b761a3fc174e8165065f48b6a47878405a0c0/scripts/1D%20Piecewise%20Thermal%20FEA"
-  description: Uses Euler-Bernoulli Beam theory principles to develop a Finite Difference and Finite Element Method to calculate moments, forces, and displacement in a beam.
+  description: Uses 1D heat transfer theory to develop a Finite Difference and Finite Element Method to calculate the temperature and rate of heat transfer in a piecewise or homogenous beam.
 
 - project: 1D Vibration FEA Camden Hill
   url: "https://github.com/CamdenLHill/Portfolio/tree/757b761a3fc174e8165065f48b6a47878405a0c0/scripts/1D%20Vibration%20FEA%20Camden%20Hill"
@@ -31,7 +31,7 @@
 
 - project: 1D FDM and FEA Bending
   url: "https://github.com/CamdenLHill/Portfolio/tree/757b761a3fc174e8165065f48b6a47878405a0c0/scripts/1D%20FDM%20and%20FEA%20Bending"
-  description: Uses 1D heat transfer theory to develop a Finite Difference and Finite Element Method to calculate the temperature and rate of heat transfer in a piecewise or homogenous beam.
+  description: Uses Euler-Bernoulli Beam theory principles to develop a Finite Difference and Finite Element Method to calculate moments, forces, and displacement in a beam.
 
 - project: Turbine Project
   url: "https://github.com/CamdenLHill/Portfolio/tree/757b761a3fc174e8165065f48b6a47878405a0c0/scripts/Turbine%20Project"

@@ -3,13 +3,15 @@
 
   {% include head.html %}
 
-  <body class="theme-{% if site.resume_theme %}{{ site.resume_theme }}{% endif %}">
+  <body id="top" class="theme-{% if site.resume_theme %}{{ site.resume_theme }}{% endif %}">
+
+    {% include nav.html %}
 
     <div class="wrapper" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="telephone" content="{{ site.resume_contact_telephone }}"/>
       <meta itemprop="address" content="{{ site.resume_contact_address }}"/>
 
-      <header class="page-header">
+      <header class="page-header" id="about">
 
         <!-- You can turn off the avatar in _config.yml by setting to false -->
         {% if site.resume_avatar == 'true' %}
@@ -50,7 +52,7 @@
 
       {% if site.resume_section_work_experience %}
       <!-- begin Experience -->
-      <section class="content-section">
+      <section class="content-section section-experience" id="experience">
 
         <header class="section-header">
           <h2>Work Experience</h2>
@@ -72,7 +74,7 @@
 
       {% if site.resume_section_education %}
       <!-- begin Education -->
-      <section class="content-section">
+      <section class="content-section section-education" id="education">
         <header class="section-header">
           <h2>Education</h2>
         </header>
@@ -100,7 +102,7 @@
 
       {% if site.resume_section_design_projects %}
       <!-- begin Personal Projects -->
-      <section class="content-section">
+      <section class="content-section section-design" id="design">
         <header class="section-header">
           <h2>Design Projects</h2>
         </header>
@@ -121,7 +123,7 @@
 
       {% if site.resume_section_software_projects %}
       <!-- begin Projects -->
-      <section class="content-section">
+      <section class="content-section section-software" id="software">
         <header class="section-header">
           <h2>Software Projects</h2>
         </header>
@@ -148,7 +150,7 @@
 
       {% if site.resume_section_skills %}
       <!-- begin Skills -->
-      <section class="content-section">
+      <section class="content-section section-skills" id="skills">
 
         <header class="section-header">
           <h2>Skills</h2>
@@ -168,7 +170,7 @@
 
       {% if site.resume_section_recognition %}
       <!-- begin Recognition -->
-      <section class="content-section">
+      <section class="content-section section-recognition" id="recognition">
 
         <header class="section-header">
           <h2>Recognition</h2>
@@ -188,7 +190,7 @@
 
       {% if site.resume_section_associations %}
       <!-- begin Associations -->
-      <section class="content-section">
+      <section class="content-section section-associations" id="associations">
 
         <header class="section-header">
           <h2>Associations</h2>
@@ -208,7 +210,7 @@
 
       {% if site.resume_section_interests %}
       <!-- begin Interests -->
-      <section class="content-section">
+      <section class="content-section section-interests" id="interests">
 
         <header class="section-header">
           <h2>Outside Interests</h2>
@@ -228,7 +230,7 @@
 
       {% if site.resume_section_links %}
       <!-- begin Links -->
-      <section class="content-section">
+      <section class="content-section section-links" id="links">
 
         <header class="section-header">
           <h2>Additional Links</h2>
