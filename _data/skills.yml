@@ -8,6 +8,10 @@
   level: Advanced
   description: 10+ years of experience. Autodesk Inventor, SolidWorks, & Creo.
 
+- skill: Geometric Dimensioning and Tolerancing (GD&T)
+  level: Beginner +
+  description: Tolerance guided design and multiple preliminary engineering drawings.
+
 - skill: Python
   level: Intermediate +
   description: 5+ years of experience.
